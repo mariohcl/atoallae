@@ -1,0 +1,310 @@
+@use "../Variables/variables" as *;
+@use "../Variables/mixins" as *;
+
+// ---------- Qué somos ----------
+.acerca-somos {
+    padding: calc(#{$aire} * 0.35) 0 $aire;
+
+    h2 {
+        max-width: 21em;
+        font-size: clamp(1.8rem, 4.2vw, 3.7rem);
+        font-weight: 700;
+        line-height: 1.16;
+    }
+
+    a {
+        text-decoration-color: $color-tres;
+        text-decoration-thickness: 0.09em;
+        text-underline-offset: 0.14em;
+
+        &:hover {
+            color: $color-tres;
+        }
+    }
+}
+
+// ---------- Todo partió en un carrete: pregunta, y la respuesta que se llena ----------
+.acerca-origen {
+    padding-bottom: $aire;
+    overflow: hidden;
+
+    h2 {
+        margin-bottom: clamp(28px, 4vw, 52px);
+        font-size: clamp(1.8rem, 4.2vw, 3.7rem);
+        font-weight: 700;
+    }
+
+    .origen-pregunta {
+        position: relative;
+        width: max-content;
+        max-width: 100%;
+        padding: 18px 28px;
+        border-radius: 26px 26px 26px 4px;
+        background: #262626;
+        font-size: clamp(1.1rem, 2.2vw, 1.75rem);
+        font-weight: 500;
+    }
+
+    .origen-respuesta {
+        --lleno: 1;
+        margin: clamp(20px, 3vw, 40px) 0;
+        text-align: center;
+        font-size: 23.6vw;
+        font-weight: 800;
+        line-height: 0.98;
+        letter-spacing: -0.05em;
+        white-space: nowrap;
+
+        span {
+            display: block;
+            padding-right: $margen-lado;
+            font-size: 0.34em;
+            text-align: right;
+            letter-spacing: -0.03em;
+        }
+
+        b {
+            display: block;
+            padding-bottom: 0.06em;
+            background: linear-gradient(to top, #f6a31e, $color-tres calc(var(--lleno) * 100%), #2b2b2b 0);
+            background-clip: text;
+            color: transparent;
+            font-weight: inherit;
+        }
+    }
+
+    .origen-pie {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 24px 40px;
+
+        img {
+            width: clamp(130px, 15vw, 200px);
+            border-radius: $radio * 2;
+        }
+    }
+
+    .origen-nota {
+        flex: 0 1 34em;
+        font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+        line-height: 1.6;
+    }
+}
+
+// ---------- Recorrido: la izquierda queda fija mientras avanza la derecha ----------
+.acerca-recorrido {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: clamp(40px, 8vw, 120px);
+    padding-bottom: $aire;
+
+    .acerca-fijo {
+        position: sticky;
+        top: max(120px, 50vh - 230px);
+
+        h2 {
+            @include titular(2.4rem, 5vw, 4.6rem);
+            letter-spacing: -0.03em;
+        }
+
+        h2 span {
+            color: $color-tres;
+        }
+
+        ol {
+            display: grid;
+            justify-items: start;
+            gap: 4px;
+            margin-top: 40px;
+        }
+
+        a {
+            display: block;
+            padding: 5px 0;
+            color: #8d8d8d;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s, translate 0.3s;
+
+            &:hover {
+                color: $color-uno;
+            }
+
+            &[data-activa] {
+                color: $color-tres;
+                translate: 14px 0;
+            }
+        }
+    }
+
+    article {
+        scroll-margin-top: 110px;
+        transition: opacity 0.4s;
+
+        + article {
+            margin-top: clamp(80px, 16vh, 170px);
+        }
+
+        .con-js &:not(.activa) {
+            opacity: 0.4;
+        }
+    }
+
+    img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        border-radius: $radio * 1.5;
+        object-fit: cover;
+        object-position: 50% 30%;
+    }
+
+    article > img[src*="historia/"] {
+        aspect-ratio: auto;
+    }
+
+    .etapa-fotos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+
+        img {
+            aspect-ratio: 3 / 2;
+
+            &:first-child {
+                grid-column: 1 / -1;
+                aspect-ratio: 2 / 1;
+            }
+        }
+    }
+
+    // El logo a través del tiempo, sobre blanco como los originales
+    .etapa-logos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+
+        img {
+            aspect-ratio: 1;
+            background: $color-uno;
+            object-fit: contain;
+
+            &:last-child {
+                grid-column: 1 / -1;
+                aspect-ratio: 2 / 1;
+                padding: 26px;
+                background: $color-tres;
+            }
+        }
+    }
+
+    .etapa-fecha {
+        margin-top: 24px;
+        color: $color-tres;
+        font-weight: 600;
+    }
+
+    h3 {
+        margin: 4px 0 14px;
+        font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+        font-weight: 700;
+    }
+
+    p:not([class]) {
+        max-width: 34em;
+        margin-bottom: 12px;
+        color: #d6d6d6;
+        font-size: 1.05rem;
+        line-height: 1.7;
+    }
+
+    @include hasta($tablet) {
+        grid-template-columns: 1fr;
+
+        .acerca-fijo {
+            position: static;
+
+            ol {
+                display: none;
+            }
+        }
+
+        .con-js & article:not(.activa) {
+            opacity: 1;
+        }
+    }
+}
+
+// ---------- Declaración ----------
+.acerca-declaracion {
+    position: relative;
+    overflow: hidden;
+    padding-block: calc(#{$aire} * 0.75);
+    background: $rojo;
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: -60%;
+        right: -30%;
+        width: 58%;
+        height: 220%;
+        background: rgba($negro, 0.08);
+        transform: rotate(30deg);
+        pointer-events: none;
+    }
+
+    .contenedor {
+        position: relative;
+        z-index: 1;
+    }
+
+    h2 {
+        @include titular(2rem, 4.8vw, 4.6rem);
+        max-width: 20em;
+        line-height: 1.05;
+        letter-spacing: -0.035em;
+    }
+}
+
+// ---------- Cierre ----------
+.acerca-cierre {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 48px;
+    padding: $aire 0;
+
+    h2 {
+        margin-bottom: 24px;
+        font-size: clamp(1.9rem, 4vw, 3.3rem);
+        font-weight: 700;
+    }
+
+    p:not([class]) {
+        max-width: 38em;
+        margin-bottom: 14px;
+        color: #d6d6d6;
+    }
+
+    a:not([class]) {
+        color: $color-tres;
+        font-weight: 700;
+    }
+
+    .botones {
+        margin-top: 30px;
+    }
+
+    .firma {
+        font-size: clamp(3rem, 4.6vw, 4.6rem);
+        white-space: nowrap;
+        rotate: -5deg;
+    }
+
+    @include hasta($tablet) {
+        grid-template-columns: 1fr;
+    }
+}

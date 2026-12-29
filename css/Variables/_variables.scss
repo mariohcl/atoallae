@@ -1,0 +1,26 @@
+// Colores (los de la marca)
+$color-uno: #fff;
+$color-dos: #fd0e3d;
+$color-tres: #ffe141;
+$rojo: #e0063a; // el rojo de siempre, un punto más oscuro para que el texto blanco se lea
+$morado: #92239f;
+$negro: #000;
+$gris: #b9b9b9;
+$linea: #333;
+
+// Dimensiones
+$ancho-max: 1200px;
+$margen-lado: clamp(20px, 5vw, 60px);
+$aire: clamp(72px, 11vw, 160px);
+
+// Cortes responsive
+$mobile: 600px;
+$tablet: 900px;
+
+// Espacio libre bajo los textos de los heros
+$base: clamp(28px, 6vh, 64px);
+
+// Superficies sobre el negro
+$panel: #141414;
+$borde: #7a7a7a;
+$radio: 12px;

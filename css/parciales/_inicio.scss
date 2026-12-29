@@ -1,0 +1,275 @@
+@use "../Variables/variables" as *;
+@use "../Variables/mixins" as *;
+
+// ---------- About: texto al centro con el logo detrás ----------
+.wrap-center-about {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 6% 0 10%;
+    text-align: center;
+
+    article {
+        position: relative;
+        z-index: 1;
+    }
+
+    .about-logo {
+        position: absolute;
+        opacity: 0.4;
+
+        @include hasta($tablet) {
+            opacity: 0.22;
+        }
+    }
+
+    .about-antetitulo {
+        color: #ff3d63;
+        font-size: 0.95rem;
+        font-weight: 600;
+    }
+
+    h2 {
+        max-width: 26em;
+        margin: 36px auto;
+        font-size: clamp(1.4rem, 2.5vw, 2rem);
+        font-weight: 500;
+        line-height: 1.4;
+    }
+
+    p:not([class]) {
+        font-size: 0.95rem;
+        line-height: 1.9;
+        white-space: pre-line;
+
+        @include hasta($tablet) {
+            white-space: normal;
+        }
+    }
+
+    .firma {
+        margin-top: 24px;
+        font-size: clamp(3.4rem, 7vw, 5.5rem);
+        transform: rotate(-5deg);
+    }
+}
+
+// ---------- Instagram ----------
+.wrap-center-instagram {
+    padding-bottom: 70px;
+    text-align: center;
+
+    > img {
+        width: 90px;
+        margin-inline: auto;
+    }
+
+    h2 {
+        background: linear-gradient(to right, #fe0640, #a20c89);
+        background-clip: text;
+        color: transparent;
+        font-size: clamp(3rem, 7vw, 5rem);
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    > p {
+        max-width: 60em;
+        margin-inline: auto;
+        padding: 0 $margen-lado;
+        font-size: 0.95rem;
+    }
+
+    .boton {
+        max-width: calc(100% - 2 * #{$margen-lado});
+        margin-top: 48px;
+    }
+}
+
+// Dos tiras de fotos de borde a borde. Avanzan en sentidos opuestos con el scroll
+// y también se arrastran (js/main.js)
+.tira {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    cursor: grab;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    &.arrastrando {
+        cursor: grabbing;
+        user-select: none;
+
+        a {
+            pointer-events: none;
+        }
+    }
+
+    p + & {
+        margin-top: 56px;
+    }
+
+    li {
+        flex: none;
+        height: clamp(170px, 23vw, 360px);
+        aspect-ratio: 3 / 2;
+        border-radius: $radio;
+        overflow: hidden;
+
+        &.cuadrada {
+            aspect-ratio: 1;
+        }
+
+        &.alta {
+            aspect-ratio: 4 / 5;
+        }
+    }
+
+    a {
+        display: block;
+        height: 100%;
+
+        &:focus-visible {
+            outline-offset: -5px;
+        }
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        -webkit-user-drag: none;
+    }
+
+    @include con-mouse {
+        a:hover img {
+            scale: 1.05;
+        }
+    }
+}
+
+// ---------- Store ----------
+.tienda-inicio {
+    padding: calc(#{$aire} * 0.4) 0 $aire;
+
+    .tienda-datos {
+        margin: 0 0 40px;
+    }
+
+    .grilla-dos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-bottom: 56px;
+
+        @include hasta($mobile) {
+            gap: 14px;
+            grid-template-columns: 1fr;
+        }
+    }
+
+    > .boton {
+        display: flex;
+        width: max-content;
+        margin-inline: auto;
+    }
+}
+
+.store-header {
+    position: relative;
+    margin-bottom: clamp(48px, 7vw, 90px);
+
+    > img:first-child {
+        width: clamp(160px, 27vw, 330px);
+    }
+
+    h2 {
+        position: relative;
+        z-index: 1;
+        @include titular(5rem, 20vw, 15rem);
+        line-height: 0.8;
+        letter-spacing: -0.02em;
+    }
+
+    p {
+        max-width: 32em;
+        margin-top: 32px;
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+
+    .product-img {
+        position: absolute;
+        top: 12%;
+        right: -5%;
+        width: 54%;
+    }
+
+    @include hasta($mobile) {
+        .product-img {
+            position: static;
+            width: 85%;
+            margin: 8px 0 0 auto;
+        }
+    }
+}
+
+// ---------- Contacto: el mural aparece y se pierde en el negro ----------
+.contacto {
+    position: relative;
+    padding: $aire 0;
+
+    &-mural {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.28;
+        mask: linear-gradient(transparent, #000 35%, #000 60%, transparent);
+    }
+
+    &-centro {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        align-items: center;
+        gap: clamp(48px, 8vw, 110px);
+
+        @include hasta($tablet) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &-texto {
+        text-shadow: 0 1px 12px $negro;
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+            font-weight: 500;
+            line-height: 1.25;
+        }
+
+        h3 {
+            margin: 28px 0 4px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        p {
+            max-width: 40em;
+            color: #d6d6d6;
+            font-size: 0.92rem;
+        }
+
+        a {
+            color: #f6a31e;
+        }
+    }
+}

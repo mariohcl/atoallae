@@ -1,0 +1,220 @@
+@use "../Variables/variables" as *;
+@use "../Variables/mixins" as *;
+
+@each $peso in 400, 500, 600, 700, 800 {
+    @font-face {
+        font-family: "Poppins";
+        src: url("fonts/poppins-#{$peso}.woff2") format("woff2");
+        font-weight: $peso;
+        font-display: swap;
+    }
+}
+
+@font-face {
+    font-family: "Signature";
+    src: url("fonts/Signature.woff") format("woff");
+    font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-padding-top: 90px;
+    -webkit-text-size-adjust: 100%;
+
+    @media (prefers-reduced-motion: no-preference) {
+        scroll-behavior: smooth;
+    }
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: $negro;
+    color: $color-uno;
+    font: 400 1rem/1.65 "Poppins", sans-serif;
+    overflow-x: clip;
+}
+
+main {
+    flex: 1;
+}
+
+[aria-busy] {
+    opacity: 0.6;
+    transition: opacity 0.2s 0.15s;
+}
+
+::view-transition-group(root) {
+    animation-duration: 0.25s;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+:focus-visible {
+    outline: 3px solid $color-tres;
+    outline-offset: 3px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.con-js [data-solo-sin-js] {
+    display: none;
+}
+
+.solo-lector {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.saltar {
+    position: fixed;
+    top: -100px;
+    left: 20px;
+    z-index: 200;
+    padding: 12px 20px;
+    background: $color-tres;
+    color: $negro;
+
+    &:focus {
+        top: 20px;
+    }
+}
+
+.icono {
+    width: 1em;
+    height: 1em;
+    flex: none;
+}
+
+.contenedor {
+    width: min(100% - 2 * #{$margen-lado}, #{$ancho-max});
+    margin-inline: auto;
+}
+
+.visto {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: $color-tres;
+    color: $negro;
+    font-size: 1.6rem;
+}
+
+.pagina-simple {
+    padding: clamp(120px, 14vw, 170px) 0 $aire;
+}
+
+// La palabra destacada. Usa el mismo rótulo rojo de "mega-bkn!"
+.atoallae {
+    display: inline-block;
+    padding: 0 0.22em 0.04em;
+    background: $rojo;
+    color: $color-uno;
+    font-weight: 800;
+    text-shadow: none;
+    rotate: -2deg;
+}
+
+.firma {
+    font-family: "Signature", cursive;
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    color: $color-tres;
+    
+}
+
+.hoja {
+    position: relative;
+    padding-top: calc(#{$aire} * 0.4);
+}
+
+.llamado {
+    text-align: center;
+
+    h1,
+    h2 {
+        @include titular(2.2rem, 6vw, 4.5rem);
+    }
+
+    p {
+        margin: 16px 0 32px;
+        color: $gris;
+    }
+}
+
+.aviso {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 150;
+    width: max-content;
+    max-width: calc(100% - 40px);
+    padding: 14px 24px;
+    border-radius: 999px;
+    background: $color-tres;
+    color: $negro;
+    font-weight: 600;
+    visibility: hidden;
+    opacity: 0;
+    transform: translate(-50%, 20px);
+    transition: 0.25s;
+
+    &-visible {
+        visibility: visible;
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

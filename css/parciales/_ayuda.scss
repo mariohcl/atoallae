@@ -1,0 +1,236 @@
+@use "../Variables/variables" as *;
+@use "../Variables/mixins" as *;
+
+.ayuda {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    align-items: start;
+    gap: clamp(28px, 6vw, 90px);
+
+    > nav {
+        position: sticky;
+        top: 110px;
+        display: grid;
+        gap: 4px;
+
+        a {
+            padding: 11px 16px;
+            border-radius: $radio;
+            color: $gris;
+            font-weight: 500;
+            text-decoration: none;
+
+            &:hover {
+                color: $color-uno;
+                background: $panel;
+            }
+
+            &[aria-current] {
+                background: $color-tres;
+                color: $negro;
+                font-weight: 600;
+            }
+        }
+    }
+
+    &-texto {
+        max-width: 720px;
+
+        h2 {
+            margin: 36px 0 10px;
+            font-size: 1.35rem;
+            font-weight: 700;
+
+            &:first-child {
+                margin-top: 0;
+            }
+        }
+
+        p,
+        li {
+            color: #d6d6d6;
+            line-height: 1.7;
+        }
+
+        p + p {
+            margin-top: 12px;
+        }
+
+        ul,
+        ol {
+            margin: 10px 0;
+            padding-left: 22px;
+        }
+
+        ul {
+            list-style: disc;
+        }
+
+        ol {
+            list-style: decimal;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+    }
+
+    .ayuda-nota {
+        margin-top: 36px;
+        color: $gris;
+        font-size: 0.86rem;
+    }
+
+    @include hasta($tablet) {
+        grid-template-columns: 1fr;
+
+        > nav {
+            position: static;
+            display: flex;
+            margin-inline: calc(-1 * #{$margen-lado});
+            padding-inline: $margen-lado;
+            overflow-x: auto;
+            scrollbar-width: none;
+
+            a {
+                flex: none;
+            }
+        }
+    }
+}
+
+.ayuda-medidas {
+    display: grid;
+    grid-template-columns: 200px 1fr 1fr;
+    align-items: center;
+    gap: 24px 36px;
+    margin-top: 28px;
+
+    @include hasta($tablet) {
+        grid-template-columns: 1fr;
+
+        svg {
+            width: 200px;
+        }
+    }
+}
+
+.tabla-tallas {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+
+    caption {
+        margin-bottom: 8px;
+        font-weight: 700;
+        text-align: left;
+    }
+
+    th,
+    td {
+        padding: 10px 8px 10px 0;
+        border-bottom: 1px solid $linea;
+        font-variant-numeric: tabular-nums;
+    }
+
+    thead th {
+        color: $gris;
+        font-size: 0.86rem;
+        font-weight: 500;
+    }
+}
+
+.dialogo-tallas {
+    h2 {
+        margin-bottom: 18px;
+        font-size: 1.5rem;
+    }
+
+    p {
+        margin: 18px 0 0;
+        color: $gris;
+        font-size: 0.95rem;
+        font-weight: 400;
+    }
+
+    form {
+        margin-top: 24px;
+    }
+}
+
+// ---------- Categorías al final de la home ----------
+.inicio-categorias {
+    padding: $aire 0 calc(#{$aire} * 0.5);
+
+    h2 {
+        @include titular(2.4rem, 6vw, 5rem);
+        margin-bottom: 32px;
+        letter-spacing: -0.03em;
+    }
+
+    ul {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    a {
+        position: relative;
+        display: block;
+        border-radius: $radio * 1.5;
+        overflow: hidden;
+        text-decoration: none;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent 45%, rgba(0, 0, 0, 0.78));
+        }
+    }
+
+    img {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    b,
+    span {
+        position: absolute;
+        left: 26px;
+        z-index: 1;
+    }
+
+    b {
+        bottom: 48px;
+        font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    span {
+        bottom: 22px;
+        color: $color-tres;
+        font-weight: 600;
+    }
+
+    @include con-mouse {
+        a:hover img {
+            scale: 1.05;
+        }
+    }
+
+    @include hasta($mobile) {
+        ul {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        img {
+            aspect-ratio: 16 / 9;
+            object-position: 50% 40%;
+        }
+    }
+}

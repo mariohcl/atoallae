@@ -1,0 +1,281 @@
+@use "../Variables/variables" as *;
+@use "../Variables/mixins" as *;
+
+// Capas: fondo limpio, letras y persona recortada. Cada una se mueve a distinto ritmo.
+// --mx y --my siguen el mouse y --sc el scroll (js/main.js)
+.hero {
+    --mx: 0;
+    --my: 0;
+    --sc: 0;
+    position: relative;
+
+    // Al bajar, el hero se encoge y queda como un afiche sobre el negro
+    &-escena {
+        --cierre: min(1, var(--sc) * 3);
+        clip-path: inset(0 calc(var(--cierre) * #{$margen-lado} * 0.5) 0 round 0 0 calc(var(--cierre) * 36px) calc(var(--cierre) * 36px));
+        position: relative;
+        height: 100vh;
+        height: 100svh;
+        min-height: 560px;
+        overflow: hidden;
+    }
+
+    &-fondo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &-persona {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: translate(calc(var(--mx) * 26px), calc(var(--my) * 8px + var(--sc) * 60px)) scale(1.03);
+        transform-origin: 50% 100%;
+        pointer-events: none;
+        animation: entra-persona 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+}
+
+@keyframes entra-persona {
+    from {
+        opacity: 0;
+        translate: 0 70px;
+    }
+}
+
+@keyframes entra-izquierda {
+    from {
+        opacity: 0;
+        translate: -80px 0;
+    }
+}
+
+// ---------- Inicio: la fiesta en rojo, el trago del logo y la pareja ----------
+.hero-inicio {
+    .hero-escena {
+        background: #5c090e;
+    }
+
+    .hero-fondo {
+        transform: scale(1.06) translate(calc(var(--mx) * -10px), calc(var(--my) * -6px));
+    }
+
+    .hero-trago,
+    .hero-persona {
+        inset: auto max(2vw, 50% - 780px) auto auto;
+        width: auto;
+        object-fit: contain;
+    }
+
+    .hero-trago {
+        position: absolute;
+        bottom: 4%;
+        height: min(87%, 58vw);
+        transform: translate(calc(var(--mx) * -30px), calc(var(--my) * -18px + var(--sc) * -90px)) rotate(calc(var(--mx) * 5deg + var(--sc) * 40deg));
+        animation: entra-trago 1s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+    }
+
+    .hero-persona {
+        bottom: 0;
+        height: min(90%, 56vw);
+        max-width: none;
+        animation-delay: 0.15s;
+    }
+
+    .hero-fantasma {
+        position: absolute;
+        left: -1vw;
+        bottom: calc(#{$base} * 0.5);
+        color: rgba(255, 255, 255, 0.09);
+        font-size: 21vw;
+        font-weight: 800;
+        line-height: 0.75;
+        text-transform: uppercase;
+        letter-spacing: -0.04em;
+        transform: translateX(calc(var(--mx) * 30px - var(--sc) * 12vw));
+    }
+}
+
+@keyframes entra-trago {
+    from {
+        opacity: 0;
+        scale: 0.5;
+        rotate: -45deg;
+    }
+}
+
+.hero-inicio-texto {
+    position: absolute;
+    inset: 0 auto $base max(#{$margen-lado}, 50% - 660px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: min(46vw, 640px);
+
+    h1 {
+        width: max-content;
+        @include titular(2.6rem, 7.5vw, 7.7rem);
+        letter-spacing: -0.03em;
+        transform: translateX(calc(var(--mx) * -14px));
+        animation: entra-izquierda 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+
+    .hero-bajada {
+        max-width: 25em;
+        margin: 26px 0 32px;
+        font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+        font-weight: 500;
+
+        strong {
+            color: $color-tres;
+        }
+    }
+
+    .info {
+        max-width: 44em;
+        margin-top: 36px;
+        color: #efc9cb;
+        font-size: 0.85rem;
+    }
+
+    @include hasta($tablet) {
+        inset: 100px $margen-lado auto;
+        display: block;
+        width: auto;
+
+        h1 {
+            font-size: 12.4vw;
+        }
+
+        .hero-bajada {
+            margin: 14px 0 22px;
+        }
+
+        .info {
+            display: none;
+        }
+    }
+}
+
+@include hasta($tablet) {
+    .hero-inicio {
+        .hero-trago,
+        .hero-persona {
+            right: 50%;
+            margin-right: max(-52vw, -29svh);
+            height: min(104vw, 52svh);
+        }
+
+        .hero-trago {
+            bottom: 5%;
+        }
+
+        .hero-persona {
+            margin-right: max(-50vw, -27svh);
+        }
+    }
+}
+
+// ---------- Tienda: "nuestra" va detrás de ella y "store" adelante ----------
+.hero-tienda {
+    .hero-persona {
+        object-position: 50% 8%;
+    }
+
+    .hero-nuestra,
+    .hero-store {
+        position: absolute;
+        left: 50%;
+        color: $morado;
+        font-weight: 800;
+        line-height: 0.8;
+        text-transform: uppercase;
+        letter-spacing: -0.045em;
+        white-space: nowrap;
+    }
+
+    .hero-nuestra {
+        top: 84px;
+        font-size: min(21.8vw, 50svh);
+        transform: translateX(-50%) translate(calc(var(--mx) * -40px), calc(var(--sc) * -80px));
+    }
+
+    .hero-store {
+        bottom: calc(#{$base} + 1vh);
+        font-size: min(15vw, 26svh);
+        transform: translateX(-50%) translate(calc(var(--mx) * 44px), calc(var(--my) * 6px));
+    }
+
+    // el "store" del h1 queda detrás; el que se ve es su copia de adelante
+    h1 .hero-store {
+        opacity: 0;
+    }
+
+    .hero-store-frente {
+        color: $color-uno;
+    }
+
+    .hero-grito {
+        position: absolute;
+        left: calc(50% - min(40vw, 76svh));
+        bottom: calc(#{$base} + 4vh);
+        padding: 0.4em 0.55em;
+        background: $rojo;
+        font-size: clamp(1rem, 2vw, 1.9rem);
+        font-weight: 800;
+        line-height: 1.05;
+        text-transform: uppercase;
+        rotate: -6deg;
+        transform: translateX(calc(var(--mx) * 60px));
+    }
+
+    @include hasta($tablet) {
+        .hero-nuestra {
+            top: 78px;
+            font-size: 22.5vw;
+        }
+
+        .hero-store {
+            font-size: 28vw;
+        }
+
+        .hero-grito {
+            left: $margen-lado;
+            bottom: calc(#{$base} + 2vh + 24vw);
+        }
+    }
+}
+
+// ---------- Acerca de ----------
+.hero-acerca {
+    .hero-persona {
+        object-position: 72% 0;
+    }
+
+    h1 {
+        position: absolute;
+        left: 5vw;
+        bottom: calc(#{$base} + 5vh);
+        @include titular(3rem, min(7.2vw, 14.5svh), 9rem);
+        line-height: 0.88;
+        letter-spacing: -0.03em;
+        transform: translate(calc(var(--mx) * -34px), calc(var(--my) * -8px + var(--sc) * -120px));
+    }
+
+    @include hasta($tablet) {
+        .hero-persona {
+            object-position: 82% 0;
+        }
+
+        h1 {
+            z-index: 1;
+            font-size: 14vw;
+            text-shadow: 0 2px 24px rgba(#7a0a52, 0.7);
+        }
+    }
+}

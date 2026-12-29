@@ -1,0 +1,321 @@
+@use "../Variables/variables" as *;
+@use "../Variables/mixins" as *;
+
+// Detalles del sitio: preloader, volver arriba, barra de compra y página 404
+
+::selection {
+    background: $color-tres;
+    color: $negro;
+}
+
+html {
+    scrollbar-color: #5a5a5a $negro;
+}
+
+// ---------- Preloader ----------
+// El logo se llena como un vaso. Sale una vez por visita (ver el script del header)
+@property --sube {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 0%;
+}
+
+@property --resto {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 0%;
+}
+
+.cargador {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    place-items: center;
+    background: $negro;
+
+    .cargando & {
+        display: grid;
+        animation: cargador-sube 0.9s cubic-bezier(0.3, 0.6, 0.3, 1) forwards;
+    }
+
+    .cargado & {
+        --resto: 30%;
+        transform: translateY(-100%);
+        transition: --resto 0.3s ease-out, transform 0.55s 0.38s cubic-bezier(0.7, 0, 0.2, 1);
+    }
+
+    &-logo {
+        display: grid;
+        width: min(62vw, 340px);
+
+        img {
+            grid-area: 1 / 1;
+            width: 100%;
+        }
+
+        img:first-child {
+            filter: grayscale(1) brightness(0.5);
+            opacity: 0.45;
+        }
+
+        // El borde inclinado se mece, como un líquido
+        img:last-child {
+            --nivel: calc(104% - (var(--sube) + var(--resto)) * 1.12);
+            clip-path: polygon(0 calc(var(--nivel) + var(--ola)), 100% calc(var(--nivel) - var(--ola)), 100% 100%, 0 100%);
+            animation: cargador-ola 0.7s ease-in-out infinite alternate;
+        }
+    }
+}
+
+@property --ola {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 0%;
+}
+
+@keyframes cargador-sube {
+    to {
+        --sube: 70%;
+    }
+}
+
+@keyframes cargador-ola {
+    from {
+        --ola: -4%;
+    }
+
+    to {
+        --ola: 4%;
+    }
+}
+
+// ---------- Volver arriba ----------
+.subir {
+    position: fixed;
+    right: clamp(16px, 2vw, 28px);
+    bottom: 24px;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: $negro;
+    color: $color-tres;
+    font-size: 1.1rem;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s, background 0.2s, color 0.2s;
+
+    &-visible {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+    }
+
+    .icono {
+        rotate: 180deg;
+        transition: translate 0.2s;
+    }
+
+    // El aro muestra cuánto falta para llegar abajo
+    &-aro {
+        position: absolute;
+        inset: 0;
+        rotate: -90deg;
+        fill: none;
+        stroke-width: 3;
+
+        circle:first-child {
+            stroke: #4a4a4a;
+        }
+
+        circle:last-child {
+            stroke: $color-tres;
+            stroke-dasharray: 1;
+            stroke-dashoffset: calc(1 - var(--avance, 0));
+        }
+    }
+
+    @include con-mouse {
+        &:hover {
+            background: $color-tres;
+            color: $negro;
+
+            .icono {
+                translate: 0 -3px;
+            }
+        }
+    }
+
+    // En el teléfono le hace espacio al aviso
+    @include hasta($tablet) {
+        .aviso-visible ~ & {
+            transform: translateY(-72px);
+        }
+    }
+
+    .menu-abierto & {
+        visibility: hidden;
+    }
+}
+
+// ---------- Header en el teléfono: se esconde al bajar y vuelve al subir ----------
+@include hasta($tablet) {
+    .main-header {
+        transition: background 0.25s, translate 0.3s;
+    }
+
+    .header-oculto .main-header:not(:focus-within) {
+        translate: 0 -110%;
+    }
+}
+
+// ---------- Carro: el número salta cuando cambia ----------
+.salta {
+    animation: salta 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes salta {
+    40% {
+        scale: 1.6;
+    }
+}
+
+.boton.agregado {
+    border-color: $color-tres;
+    background: $color-tres;
+    color: $negro;
+    opacity: 1;
+}
+
+// ---------- Barra de compra de la ficha ----------
+.compra-fija {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 80;
+    border-top: 1px solid $linea;
+    background: $panel;
+    visibility: hidden;
+    transform: translateY(100%);
+    transition: 0.3s;
+
+    &-visible {
+        visibility: visible;
+        transform: none;
+    }
+
+    .contenedor {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 0;
+    }
+
+    img {
+        width: 54px;
+        height: 54px;
+        object-fit: cover;
+    }
+
+    &-datos {
+        flex: 1;
+        min-width: 0;
+        line-height: 1.35;
+
+        strong {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        span {
+            color: $color-tres;
+            font-weight: 600;
+        }
+
+        del {
+            color: $gris;
+            font-size: 0.85em;
+            font-weight: 400;
+        }
+    }
+
+    .boton {
+        padding: 12px 22px;
+        white-space: nowrap;
+    }
+
+    @include hasta($mobile) {
+        .boton {
+            padding: 12px 16px;
+            font-size: 0.92rem;
+
+            .icono {
+                display: none;
+            }
+        }
+    }
+}
+
+// Lo que flota abajo sube cuando está la barra
+.con-compra {
+    .subir {
+        bottom: 92px;
+    }
+
+    .aviso {
+        bottom: 90px;
+    }
+}
+
+// Espacio al final para que la flecha y la barra no tapen el footer
+@include hasta($tablet) {
+    .main-footer {
+        padding-bottom: 92px;
+    }
+}
+
+.pagina-ficha .main-footer {
+    padding-bottom: 100px;
+
+    @include hasta($tablet) {
+        padding-bottom: 164px;
+    }
+}
+
+// ---------- Página 404 ----------
+.perdido {
+    .llamado {
+        margin-bottom: calc(#{$aire} * 0.7);
+    }
+
+    .perdido-numero {
+        display: flex;
+        justify-content: center;
+        color: $color-uno;
+        align-items: center;
+        gap: 0.02em;
+        font-size: clamp(8rem, 30vw, 19rem);
+        font-weight: 800;
+        line-height: 0.9;
+
+        // El logo hace de cero
+        img {
+            width: 0.86em;
+            margin-inline: -0.06em;
+        }
+    }
+
+    .botones {
+        justify-content: center;
+    }
+
+    h2 {
+        margin-bottom: 24px;
+        font-size: clamp(1.4rem, 2.6vw, 2rem);
+    }
+}

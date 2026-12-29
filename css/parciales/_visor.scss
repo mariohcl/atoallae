@@ -1,0 +1,161 @@
+@use "../Variables/variables" as *;
+@use "../Variables/mixins" as *;
+
+.visor {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    background: $negro;
+    color: $color-uno;
+    overflow: hidden;
+
+    &[open] {
+        display: grid;
+        grid-template-rows: 1fr auto auto;
+        animation: visor-entra 0.35s;
+    }
+
+    // La misma foto desenfocada tiñe el fondo
+    &-ambiente {
+        position: absolute;
+        inset: -12%;
+        width: 124%;
+        height: 124%;
+        max-width: none;
+        object-fit: cover;
+        filter: blur(60px) saturate(1.5) brightness(0.42);
+    }
+
+    &-escena {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 0;
+        padding: 72px clamp(16px, 8vw, 110px) 20px;
+        cursor: grab;
+        touch-action: pan-y;
+
+        &:active {
+            cursor: grabbing;
+        }
+    }
+
+    &-foto {
+        max-width: min(100%, 1150px);
+        width: auto;
+        max-height: calc(100dvh - 236px);
+        height: auto;
+        user-select: none;
+        pointer-events: none;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+    }
+
+    &-texto {
+        position: relative;
+        min-height: 3.2em;
+        padding: 0 20px;
+        text-align: center;
+
+        [data-numero] {
+            margin-right: 10px;
+            color: $color-tres;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
+    > button {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.45);
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+
+        &:hover {
+            background: $color-tres;
+            color: $negro;
+        }
+    }
+
+    &-antes,
+    &-despues {
+        top: calc(50% - 80px);
+    }
+
+    &-antes {
+        left: clamp(8px, 2vw, 30px);
+    }
+
+    &-despues {
+        right: clamp(8px, 2vw, 30px);
+    }
+
+    &-cerrar {
+        top: 14px;
+        right: clamp(8px, 2vw, 30px);
+    }
+
+    &-tira {
+        position: relative;
+        display: flex;
+        gap: 6px;
+        max-width: 100vw;
+        justify-content: safe center;
+        padding: 8px 20px 20px;
+        overflow-x: auto;
+        scrollbar-width: none;
+
+        button {
+            flex: none;
+            width: 52px;
+            height: 52px;
+            border: 0;
+            border-radius: 6px;
+            opacity: 0.5;
+            overflow: hidden;
+            cursor: pointer;
+            transition: width 0.3s, opacity 0.2s;
+
+            &:hover {
+                opacity: 1;
+            }
+
+            &[aria-current] {
+                width: 84px;
+                opacity: 1;
+                box-shadow: 0 0 0 2px $color-tres;
+            }
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    &.saliendo {
+        background: transparent;
+        transition: background 0.3s;
+
+        > :not(.visor-escena) {
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+    }
+}
+
+@keyframes visor-entra {
+    from {
+        background: transparent;
+    }
+}

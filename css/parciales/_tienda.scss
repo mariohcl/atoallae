@@ -1,0 +1,621 @@
+@use "../Variables/variables" as *;
+@use "../Variables/mixins" as *;
+
+.tienda {
+    padding: calc(#{$aire} * 0.4) 0 $aire;
+}
+
+.store-concept {
+    max-width: 30em;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    font-weight: 500;
+    line-height: 1.45;
+
+    strong {
+        color: $color-tres;
+    }
+}
+
+.tienda-datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 48px;
+    margin-top: 32px;
+
+    a {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: $gris;
+        font-size: 0.95rem;
+        text-decoration: none;
+
+        &:hover b {
+            color: $color-tres;
+        }
+    }
+
+    .icono {
+        color: $color-tres;
+        font-size: 1.4rem;
+    }
+
+    b {
+        display: block;
+        color: $color-uno;
+        font-weight: 600;
+    }
+
+    @include hasta($mobile) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px 16px;
+
+        a {
+            gap: 10px;
+            font-size: 0.86rem;
+            line-height: 1.4;
+        }
+    }
+}
+
+#productos {
+    margin-top: clamp(48px, 6vw, 80px);
+    scroll-margin-top: 100px;
+}
+
+.categorias {
+    display: flex;
+    gap: clamp(20px, 3vw, 40px);
+    border-bottom: 1px solid $linea;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    a {
+        flex: none;
+        padding: 10px 0 14px;
+        border-bottom: 4px solid transparent;
+        color: $gris;
+        font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+        font-weight: 700;
+        text-decoration: none;
+
+        &:hover {
+            color: $color-uno;
+        }
+
+        &[aria-current] {
+            border-color: $color-tres;
+            color: $color-uno;
+        }
+
+        &:focus-visible {
+            outline-offset: -3px;
+        }
+    }
+
+    span {
+        margin-left: 2px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        vertical-align: super;
+    }
+}
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 40px;
+    padding: 24px 0 18px;
+
+    fieldset {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        border: 0;
+    }
+
+    legend,
+    .filtro-orden label {
+        float: left;
+        margin-right: 6px;
+        color: $gris;
+        font-size: 0.92rem;
+    }
+
+    fieldset label {
+        position: relative;
+    }
+
+    input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    input:focus-visible + span {
+        outline: 3px solid $color-tres;
+        outline-offset: 3px;
+    }
+
+    .filtro-talla span {
+        display: grid;
+        place-items: center;
+        min-width: 42px;
+        height: 42px;
+        padding: 0 14px;
+        border: 1px solid $borde;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .filtro-talla:hover span {
+        border-color: $color-tres;
+    }
+
+    .filtro-talla :checked + span {
+        border-color: $color-tres;
+        background: $color-tres;
+        color: $negro;
+    }
+
+    .filtro-color span {
+        display: block;
+        width: 34px;
+        height: 34px;
+        margin: 4px;
+        border-radius: 50%;
+        background: var(--color);
+        box-shadow: inset 0 0 0 1px $borde;
+    }
+
+    .filtro-color:hover span {
+        box-shadow: 0 0 0 3px $negro, 0 0 0 4px $borde;
+    }
+
+    .filtro-color :checked + span {
+        box-shadow: 0 0 0 3px $negro, 0 0 0 6px $color-tres;
+    }
+}
+
+.filtro-orden {
+    margin-left: auto;
+
+    select {
+        padding: 10px 14px;
+        border: 1px solid $borde;
+        border-radius: 999px;
+        background: $negro;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .filtros & label {
+        float: none;
+    }
+
+    @include hasta($tablet) {
+        margin-left: 0;
+    }
+}
+
+.tienda-estado {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    margin-bottom: 24px;
+    color: $gris;
+    font-size: 0.92rem;
+}
+
+.tienda-vacia {
+    padding: 90px 0;
+    text-align: center;
+
+    h3 {
+        font-size: 1.6rem;
+    }
+
+    p {
+        margin: 8px 0 24px;
+        color: $gris;
+    }
+}
+
+.paginacion {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 64px;
+
+    a {
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        font-weight: 600;
+        text-decoration: none;
+
+        &:hover {
+            box-shadow: inset 0 0 0 2px $color-tres;
+        }
+
+        &[aria-current] {
+            background: $color-tres;
+            color: $negro;
+        }
+    }
+}
+
+.grilla-productos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 56px 24px;
+
+    &.grilla-cuatro {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    @include hasta($tablet) {
+        &,
+        &.grilla-cuatro {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px 14px;
+        }
+    }
+}
+
+// ---------- Tarjeta ----------
+.producto {
+    display: flex;
+    flex-direction: column;
+
+    &-marco {
+        position: relative;
+        overflow: hidden;
+    }
+
+    &-foto {
+        display: block;
+        aspect-ratio: 4 / 5;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s;
+        }
+    }
+
+    // el mismo giro que tenían las tarjetas de la home
+    @include con-mouse {
+        &:hover &-foto img {
+            transform: rotate(3deg) scale(1.09);
+        }
+    }
+
+    &-tallas {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        padding: 14px;
+        border: 0;
+        background: rgba(0, 0, 0, 0.88);
+
+        legend {
+            float: left;
+            grid-column: 1 / -1;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        button {
+            height: 44px;
+            border: 1px solid $borde;
+            border-radius: 999px;
+            background: none;
+            font-weight: 600;
+            cursor: pointer;
+
+            &:hover,
+            &:focus-visible {
+                border-color: $color-tres;
+                background: $color-tres;
+                color: $negro;
+            }
+        }
+
+        .con-js & {
+            position: absolute;
+            inset: auto 0 0;
+            visibility: hidden;
+            transform: translateY(100%);
+            transition: 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+            &.abierto {
+                visibility: visible;
+                transform: none;
+            }
+        }
+
+        @include hasta($mobile) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    // ver, compartir y agregar
+    &-acciones {
+        position: absolute;
+        right: 14px;
+        bottom: 14px;
+        display: flex;
+        gap: 8px;
+
+        a,
+        button {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.72);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+            color: $color-uno;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+
+            // nombre de la acción
+            &::after {
+                content: attr(data-nombre);
+                position: absolute;
+                right: 0;
+                bottom: calc(100% + 8px);
+                padding: 4px 12px;
+                border-radius: 999px;
+                background: $color-uno;
+                color: $negro;
+                font-size: 0.8rem;
+                font-weight: 600;
+                white-space: nowrap;
+                opacity: 0;
+                transform: translateY(4px);
+                transition: 0.2s;
+                pointer-events: none;
+            }
+
+            &:focus-visible {
+                background: $color-tres;
+                color: $negro;
+
+                &::after {
+                    opacity: 1;
+                    transform: none;
+                }
+            }
+
+            @include con-mouse {
+                &:hover {
+                    background: $color-tres;
+                    color: $negro;
+
+                    &::after {
+                        opacity: 1;
+                        transform: none;
+                    }
+                }
+            }
+        }
+
+        .accion-carro {
+            background: $rojo;
+        }
+    }
+
+    &-datos {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-content: start;
+        gap: 6px 12px;
+        padding-top: 16px;
+
+        h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+
+            a {
+                text-decoration: none;
+
+                &:hover {
+                    color: $color-tres;
+                }
+            }
+        }
+
+        @include hasta($mobile) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &-precio {
+        color: $color-tres;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    &-resumen {
+        grid-column: 1 / -1;
+        color: $gris;
+        font-size: 0.88rem;
+        line-height: 1.55;
+    }
+
+    @include hasta($mobile) {
+        &:not(.producto-grande) &-acciones {
+            right: 8px;
+            bottom: 8px;
+            gap: 5px;
+
+            a,
+            button {
+                width: 42px;
+                height: 42px;
+            }
+        }
+    }
+}
+
+del {
+    margin-left: 6px;
+    color: $gris;
+    font-size: 0.8em;
+    font-weight: 500;
+}
+
+// ---------- Tarjeta grande de la home: los datos van sobre la foto ----------
+.producto-grande {
+    position: relative;
+
+    .producto-foto {
+        aspect-ratio: 1 / 1.05;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), transparent 48%, transparent 75%, rgba(0, 0, 0, 0.4));
+        }
+    }
+
+    .producto-datos {
+        position: absolute;
+        inset: 0 0 auto;
+        display: block;
+        padding: clamp(20px, 3.4vw, 42px);
+        padding-right: 90px;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+        pointer-events: none;
+
+        h3 {
+            font-size: clamp(1.7rem, 3.1vw, 2.5rem);
+            font-weight: 700;
+            line-height: 1.05;
+            text-transform: uppercase;
+
+            a {
+                pointer-events: auto;
+            }
+        }
+    }
+
+    .producto-precio {
+        margin-top: 8px;
+        font-size: 1.25rem;
+    }
+
+    del {
+        color: $color-uno;
+    }
+
+    .producto-resumen {
+        max-width: 26em;
+        margin-top: 8px;
+        color: $color-uno;
+
+        @include hasta($mobile) {
+            display: none;
+        }
+    }
+
+    .producto-acciones {
+        right: clamp(16px, 2.4vw, 28px);
+        bottom: clamp(16px, 2.4vw, 28px);
+
+        a,
+        button {
+            width: 54px;
+            height: 54px;
+            font-size: 1.15rem;
+        }
+    }
+}
+
+.producto-acciones button:disabled,
+.producto-tallas button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.producto-tallas button:disabled {
+    text-decoration: line-through;
+}
+
+.agotado {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: $color-uno;
+    color: $negro;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.oferta {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: $color-tres;
+    color: $negro;
+    font-size: 1.2rem;
+    font-weight: 800;
+    rotate: 10deg;
+    pointer-events: none;
+
+    // si además es destacado, baja para no toparse con la cinta
+    .destacado ~ & {
+        top: 172px;
+        right: 6px;
+    }
+
+    .producto-grande & {
+        width: 84px;
+        height: 84px;
+        font-size: 1.45rem;
+    }
+
+    @include hasta($mobile) {
+        width: 54px;
+        height: 54px;
+        font-size: 0.95rem;
+    }
+}
+
+.destacado {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 8px 16px;
+    background: $rojo;
+    font-weight: 700;
+    line-height: 1.2;
+    writing-mode: vertical-lr;
+    pointer-events: none;
+}

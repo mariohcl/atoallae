@@ -1,0 +1,5 @@
+# Fotos que sube la gente: solo se muestran, nunca se ejecutan.
+<FilesMatch "\.(php\d*|phtml|phar)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

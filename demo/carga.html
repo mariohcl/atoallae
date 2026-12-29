@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <base href="__BASE__">
+    <title>Atoallae | Poleras, polerones y jockeys</title>
+    <meta name="description" content="Prototipo del sitio de Atoallae: tienda, muro y cuentas, hecho en PHP.">
+    <meta name="theme-color" content="#000000">
+    <meta property="og:title" content="Atoallae">
+    <meta property="og:description" content="Prototipo del sitio de Atoallae: tienda, muro y cuentas, hecho en PHP.">
+    <meta property="og:image" content="__URL__images/compartir.jpg">
+    <link rel="icon" href="images/logo-atoallae-instagram.svg" type="image/svg+xml">
+    <style>
+        @font-face { font-family: Poppins; src: url(css/fonts/poppins-500.woff2) format("woff2"); font-weight: 500; }
+        body { display: grid; place-content: center; justify-items: center; gap: 28px; min-height: 100vh; margin: 0; padding: 0 20px; background: #000; color: #b9b9b9; font: 500 1rem/1.6 Poppins, sans-serif; text-align: center; }
+        .logo { display: grid; width: min(62vw, 340px); }
+        .logo img { grid-area: 1 / 1; width: 100%; height: auto; }
+        .logo img:first-child { filter: grayscale(1) brightness(0.5); opacity: 0.45; }
+        .logo img:last-child { clip-path: inset(calc(100% - var(--lleno, 0) * 100%) 0 0); transition: clip-path 0.3s; }
+        p { max-width: 34em; margin: 0; min-height: 3.2em; }
+        a { color: #ffe141; }
+    </style>
+</head>
+<body>
+    <div class="logo">
+        <img src="images/Logo-atoallae.svg" alt="Atoallae" width="262" height="103">
+        <img src="images/Logo-atoallae.svg" alt="" width="262" height="103">
+    </div>
+    <p role="status">La primera vez se demora un poco.</p>
+    <noscript>Esta demo necesita JavaScript.</noscript>
+    <script>
+        const texto = document.querySelector('p');
+        const fallar = (motivo) => { texto.innerHTML = motivo + ' El código está en <a href="__REPO__">GitHub</a>.'; };
+        const intentos = Number(sessionStorage.getItem('intentos') || 0);
+
+        async function partir() {
+            if (!('serviceWorker' in navigator) || !('DecompressionStream' in window)) return fallar('Este navegador no puede correr la demo. Prueba con una versión reciente de Chrome, Safari, Edge o Firefox, sin modo privado.');
+            if (intentos >= 3) { sessionStorage.removeItem('intentos'); return fallar('La demo no pudo partir. Recarga la página para probar de nuevo.'); }
+            navigator.serviceWorker.addEventListener('message', (e) => document.body.style.setProperty('--lleno', e.data.avance));
+            const registro = await navigator.serviceWorker.register('sw.js');
+            const nuevo = registro.installing || registro.waiting;
+            nuevo?.addEventListener('statechange', () => { if (nuevo.state === 'redundant') fallar('Se cortó la descarga. Recarga la página para seguir.'); });
+            await navigator.serviceWorker.ready;
+            document.body.style.setProperty('--lleno', 1);
+            sessionStorage.setItem('intentos', intentos + 1);
+            sessionStorage.setItem('cargado', 1); // el preloader del sitio no se repite
+            setTimeout(() => location.reload(), 350);
+        }
+        partir().catch(() => fallar('La demo no pudo partir. Revisa tu conexión y recarga la página.'));
+    </script>
+</body>
+</html>

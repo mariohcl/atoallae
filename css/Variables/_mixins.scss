@@ -1,0 +1,21 @@
+@use "variables" as *;
+
+@mixin hasta($ancho) {
+    @media (max-width: $ancho) {
+        @content;
+    }
+}
+
+@mixin con-mouse {
+    @media (hover: hover) {
+        @content;
+    }
+}
+
+// Titulares grandes
+@mixin titular($min, $fluido, $max) {
+    font-size: clamp($min, $fluido, $max);
+    font-weight: 800;
+    line-height: 0.95;
+    text-transform: uppercase;
+}

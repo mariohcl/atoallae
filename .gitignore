@@ -1,0 +1,11 @@
+# Lo que genera el sitio al usarse
+datos/*.json
+images/muro/*
+!images/muro/.htaccess
+
+# Demo
+demo/node_modules/
+demo/salida/
+
+.DS_Store
+Thumbs.db

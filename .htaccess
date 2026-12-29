@@ -1,0 +1,9 @@
+# Las direcciones que no existen muestran 404.php. Funciona igual en localhost/atoallae/ y en el dominio.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule !\.(css|js|svg|png|jpe?g|webp|gif|ico|woff2?|map)$ 404.php [NC,L]
+</IfModule>
+
+Options -Indexes

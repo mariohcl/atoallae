@@ -1,0 +1,424 @@
+@use "../Variables/variables" as *;
+@use "../Variables/mixins" as *;
+
+.carro {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    align-items: start;
+    gap: clamp(32px, 6vw, 80px);
+
+    @include hasta($tablet) {
+        grid-template-columns: 1fr;
+    }
+
+    &-titulo {
+        @include titular(2.2rem, 5.6vw, 4.4rem);
+        margin-bottom: 36px;
+        overflow-wrap: anywhere;
+    }
+
+    &-lista li {
+        display: grid;
+        grid-template-columns: 120px 1fr auto;
+        gap: 22px;
+        padding: 24px 0;
+        border-bottom: 1px solid $linea;
+
+        &:first-child {
+            padding-top: 0;
+        }
+
+        img {
+            width: 120px;
+            aspect-ratio: 1;
+            object-fit: cover;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+
+            a {
+                text-decoration: none;
+            }
+        }
+
+        p {
+            color: $gris;
+        }
+
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 20px;
+            margin-top: 12px;
+        }
+
+        .carro-subtotal {
+            color: $color-uno;
+            font-weight: 600;
+        }
+
+        @include hasta($mobile) {
+            grid-template-columns: 84px 1fr auto;
+            gap: 14px;
+
+            img {
+                width: 84px;
+            }
+        }
+    }
+}
+
+.cantidad {
+    display: inline-flex;
+    border: 1px solid $borde;
+    border-radius: 999px;
+
+    button {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: 50%;
+        background: none;
+        font-size: 0.8rem;
+        cursor: pointer;
+
+        &:hover {
+            color: $color-tres;
+        }
+    }
+
+    input {
+        width: 34px;
+        border: 0;
+        background: none;
+        font-weight: 600;
+        text-align: center;
+        appearance: textfield;
+
+        &::-webkit-inner-spin-button {
+            appearance: none;
+        }
+    }
+}
+
+// ---------- Pasos de la compra ----------
+.pasos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px clamp(18px, 4vw, 48px);
+    margin-bottom: 36px;
+    color: $gris;
+    font-size: 0.95rem;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    span {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border: 1px solid $borde;
+        border-radius: 50%;
+        font-size: 0.85rem;
+        font-weight: 700;
+    }
+
+    [aria-current] {
+        color: $color-uno;
+        font-weight: 600;
+    }
+
+    [aria-current] span,
+    .hecho span {
+        border-color: $color-tres;
+        background: $color-tres;
+        color: $negro;
+    }
+}
+
+// ---------- Resumen ----------
+.resumen {
+    position: sticky;
+    top: 100px;
+    padding: clamp(22px, 3vw, 34px);
+    border-radius: $radio * 1.5;
+    background: $panel;
+
+    h2 {
+        margin-bottom: 18px;
+        font-size: 1.25rem;
+        font-weight: 700;
+    }
+
+    dl {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px 16px;
+        color: $gris;
+    }
+
+    dd {
+        color: $color-uno;
+        text-align: right;
+    }
+
+    &-total {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin: 18px 0 22px;
+        padding-top: 18px;
+        border-top: 1px solid $linea;
+
+        strong {
+            color: $color-tres;
+            font-size: 2rem;
+        }
+    }
+
+    > .enlace {
+        display: block;
+        margin-top: 18px;
+        text-align: center;
+    }
+
+    form {
+        margin-top: 24px;
+    }
+
+    @include hasta($tablet) {
+        position: static;
+    }
+}
+
+.lista-corta {
+    margin-bottom: 20px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid $linea;
+
+    li {
+        display: grid;
+        grid-template-columns: 60px 1fr auto;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 14px;
+        font-size: 0.95rem;
+    }
+
+    img {
+        aspect-ratio: 1;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+    strong {
+        font-weight: 600;
+    }
+
+    p {
+        color: $gris;
+        font-size: 0.86rem;
+    }
+}
+
+// ---------- Checkout ----------
+.checkout {
+    section {
+        margin-bottom: 44px;
+    }
+
+    h2 {
+        margin-bottom: 18px;
+        font-size: 1.45rem;
+        font-weight: 700;
+    }
+
+    &-nota {
+        margin: -8px 0 18px;
+        color: $gris;
+    }
+
+    &-direccion {
+        margin-top: 20px;
+    }
+
+    // Con retiro en tienda no hace falta la dirección
+    section:has([value="retiro"]:checked) &-direccion {
+        display: none;
+    }
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+
+    label {
+        position: relative;
+    }
+
+    input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    span {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: 2px 16px;
+        height: 100%;
+        padding: 20px;
+        border: 1px solid $borde;
+        border-radius: $radio;
+        transition: 0.2s;
+    }
+
+    .icono {
+        grid-row: 1 / 3;
+        font-size: 1.4rem;
+        color: $gris;
+    }
+
+    b {
+        align-self: end;
+        font-weight: 600;
+    }
+
+    small {
+        align-self: start;
+        color: $gris;
+        font-size: 0.86rem;
+    }
+
+    label:hover span {
+        border-color: $color-uno;
+    }
+
+    :checked + span {
+        border-color: $color-tres;
+        box-shadow: inset 0 0 0 1px $color-tres;
+
+        .icono {
+            color: $color-tres;
+        }
+    }
+
+    :focus-visible + span {
+        outline: 3px solid $color-tres;
+        outline-offset: 3px;
+    }
+
+    @include hasta($mobile) {
+        grid-template-columns: 1fr;
+    }
+}
+
+// ---------- Pedido y cuenta ----------
+.pedido {
+    .visto {
+        margin-bottom: 24px;
+    }
+
+    .carro-titulo {
+        margin-bottom: 16px;
+    }
+
+    strong {
+        color: $color-tres;
+    }
+
+    .botones {
+        margin-top: 28px;
+    }
+
+    &-datos {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 16px;
+        margin: 32px 0;
+        padding: 24px 0;
+        border-block: 1px solid $linea;
+
+        dt {
+            color: $gris;
+        }
+
+        dd {
+            overflow-wrap: anywhere;
+        }
+    }
+}
+
+.cuenta-titulo {
+    margin-bottom: 18px;
+    font-size: 1.45rem;
+}
+
+.cuenta-accion {
+    margin-top: 20px;
+}
+
+.cuenta-pedidos a {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto;
+    gap: 6px 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid $linea;
+    text-decoration: none;
+
+    &:hover strong {
+        color: $color-tres;
+    }
+
+    span {
+        color: $gris;
+    }
+
+    @include hasta($mobile) {
+        grid-template-columns: 1fr auto;
+    }
+}
+
+.cuenta-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: 0 24px;
+
+    form {
+        margin-bottom: 32px;
+    }
+}
+
+.cuenta-seccion {
+    max-width: 560px;
+    margin-top: 36px;
+
+    > .boton {
+        margin-top: 10px;
+    }
+}
+
+.cuenta-ancha {
+    max-width: none;
+}
+
+.cuenta-nota {
+    margin-bottom: 20px;
+    color: $gris;
+}

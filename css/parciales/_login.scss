@@ -1,0 +1,188 @@
+@use "../Variables/variables" as *;
+@use "../Variables/mixins" as *;
+
+// La escena ocupa media pantalla y se desliza al otro lado al cambiar de formulario
+.login {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 100vh;
+    height: 100svh;
+    min-height: 720px;
+    overflow: hidden;
+
+    &-visual {
+        --mx: 0;
+        --my: 0;
+        position: absolute;
+        inset: 0 auto 0 0;
+        z-index: 1;
+        width: 50%;
+        overflow: hidden;
+        transition: transform 0.75s cubic-bezier(0.7, 0, 0.2, 1);
+    }
+
+    &-escena {
+        position: absolute;
+        inset: 0;
+        transition: opacity 0.35s 0.2s, visibility 0.35s 0.2s;
+
+        p {
+            position: absolute;
+            left: 50%;
+            color: $color-uno;
+            font-size: 12.4vw;
+            font-weight: 800;
+            line-height: 0.82;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: -0.045em;
+            white-space: nowrap;
+            transform: translateX(-50%) translate(calc(var(--mx) * -26px), calc(var(--my) * -14px));
+        }
+
+        &-entrar p {
+            top: 13%;
+            color: $rojo;
+        }
+
+        &-registro p {
+            top: 15%;
+            color: $color-tres;
+            font-size: 9.6vw;
+        }
+
+        &-registro {
+            background: radial-gradient(circle at 50% 45%, #ff2453, #c00431 85%);
+            opacity: 0;
+            visibility: hidden;
+        }
+    }
+
+    &-persona {
+        position: absolute;
+        bottom: -1%;
+        left: 50%;
+        height: 76%;
+        width: auto;
+        max-width: none;
+        transform: translateX(-52%) translate(calc(var(--mx) * 20px), calc(var(--my) * 6px));
+    }
+
+    &-escena-registro &-persona {
+        height: 70%;
+        transform: translateX(-52%) translate(calc(var(--mx) * 20px), calc(var(--my) * 6px));
+    }
+
+    &-lado {
+        display: grid;
+        align-items: center;
+        justify-items: center;
+        padding: 100px $margen-lado 40px;
+        grid-row: 1;
+
+        &-entrar {
+            grid-column: 2;
+        }
+
+        &-registro {
+            grid-column: 1;
+        }
+    }
+
+    &-form {
+        grid-area: 1 / 1;
+        width: 100%;
+        max-width: 420px;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.35s, visibility 0.35s;
+
+        h1,
+        .login-titulo {
+            margin-bottom: 10px;
+            font-size: clamp(2rem, 3.4vw, 2.9rem);
+            font-weight: 700;
+        }
+
+        h1 + p,
+        h2 + p {
+            margin-bottom: 30px;
+            color: $gris;
+        }
+    }
+
+    &-olvido {
+        margin: 4px 2px 24px;
+        font-size: 0.95rem;
+    }
+
+    .boton + .login-olvido {
+        margin: 24px 0 0;
+        text-align: center;
+    }
+
+    &[data-login="entrar"] [data-modo="entrar"],
+    &[data-login="recuperar"] [data-modo="recuperar"],
+    &[data-login="registro"] [data-modo="registro"] {
+        opacity: 1;
+        visibility: visible;
+        transition-delay: 0.25s;
+    }
+
+    &[data-login="registro"] {
+        .login-visual {
+            transform: translateX(100%);
+        }
+
+        .login-escena-entrar {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .login-escena-registro {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+
+    @include hasta($tablet) {
+        grid-template-columns: 1fr;
+        grid-template-rows: 38svh auto;
+        height: auto;
+        min-height: 100svh;
+
+        &-visual {
+            inset: 0 0 auto;
+            width: 100%;
+            height: 38svh;
+            border-radius: 0 0 50% 50% / 0 0 34px 34px;
+        }
+
+        &[data-login="registro"] .login-visual {
+            transform: none;
+        }
+
+        &-escena p {
+            top: 62px !important;
+            font-size: min(19vw, 10svh);
+        }
+
+        &-persona,
+        &-escena-registro &-persona {
+            height: 72%;
+        }
+
+        &-lado {
+            grid-area: 2 / 1;
+            align-items: start;
+            padding: 36px $margen-lado 56px;
+        }
+    }
+
+    // sin JavaScript también se ve bien: solo ocupa lugar el formulario elegido
+    &[data-login="registro"] &-lado-entrar,
+    &:not([data-login="registro"]) &-lado-registro {
+        pointer-events: none;
+    }
+}

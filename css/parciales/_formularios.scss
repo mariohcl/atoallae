@@ -1,0 +1,256 @@
+@use "../Variables/variables" as *;
+@use "../Variables/mixins" as *;
+
+// Campo con la etiqueta dentro: al escribir, sube y queda visible
+.campo {
+    position: relative;
+    margin-bottom: 14px;
+
+    input,
+    textarea,
+    select {
+        display: block;
+        width: 100%;
+        height: 60px;
+        padding: 25px 46px 8px 18px;
+        border: 1px solid $borde;
+        border-radius: $radio;
+        background: rgba(255, 255, 255, 0.05);
+        color: $color-uno;
+        transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+
+        &:hover {
+            border-color: $color-uno;
+        }
+
+        &:focus {
+            border-color: $color-tres;
+            outline: 0;
+            box-shadow: 0 0 0 3px rgba($color-tres, 0.25);
+        }
+
+        &:-webkit-autofill {
+            -webkit-text-fill-color: $color-uno;
+            box-shadow: inset 0 0 0 60px #26241a;
+        }
+
+        &[aria-invalid="true"] {
+            border-color: #ff5c7c;
+        }
+    }
+
+    textarea {
+        height: 150px;
+        min-height: 110px;
+        padding-top: 30px;
+        resize: vertical;
+    }
+
+    select {
+        appearance: none;
+        cursor: pointer;
+
+        option {
+            background: $panel;
+        }
+    }
+
+    label {
+        position: absolute;
+        top: 18px;
+        left: 19px;
+        right: 46px;
+        color: #c4c4c4;
+        line-height: 24px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        pointer-events: none;
+        transform-origin: 0 0;
+        transition: transform 0.18s, color 0.18s;
+    }
+
+    :is(input, textarea):not(:placeholder-shown) ~ label,
+    :is(input, textarea):focus ~ label,
+    select:focus ~ label,
+    select:valid ~ label {
+        transform: translateY(-11px) scale(0.78);
+    }
+
+    // Cuando el navegador rellena solo (también en la vista previa del gestor de claves).
+    // Va aparte: si un navegador no conoce el selector, no pierde la regla anterior
+    input:-webkit-autofill ~ label {
+        transform: translateY(-11px) scale(0.78);
+    }
+
+    input:autofill ~ label {
+        transform: translateY(-11px) scale(0.78);
+    }
+
+    input:-webkit-autofill::first-line {
+        font: 400 1rem "Poppins", sans-serif;
+    }
+
+    input::-ms-reveal {
+        display: none;
+    }
+
+    :focus ~ label {
+        color: $color-tres;
+    }
+
+    // Visto cuando el dato ya está bien
+    &::after {
+        content: "";
+        position: absolute;
+        top: 22px;
+        right: 22px;
+        width: 8px;
+        height: 14px;
+        border: solid $color-tres;
+        border-width: 0 3px 3px 0;
+        opacity: 0;
+        transform: rotate(45deg) scale(0.4);
+        transition: 0.2s;
+        pointer-events: none;
+    }
+
+    &:has(:user-valid:not(:placeholder-shown, [type="password"], [data-opcional]))::after {
+        opacity: 1;
+        transform: rotate(45deg);
+    }
+
+    // Flecha de las listas
+    &-lista:not(:has(:user-valid))::after {
+        top: 21px;
+        width: 10px;
+        height: 10px;
+        border-width: 0 2px 2px 0;
+        border-color: $color-uno;
+        opacity: 1;
+        transform: rotate(45deg);
+    }
+
+    &-error {
+        margin: 6px 2px 0;
+        color: #ff8fa6;
+        font-size: 0.88rem;
+    }
+}
+
+.campos-dos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 14px;
+
+    @include hasta($mobile) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.contador {
+    display: block;
+    margin-top: 6px;
+    color: $gris;
+    font-size: 0.82rem;
+    text-align: right;
+}
+
+.ver-clave {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: $gris;
+    cursor: pointer;
+
+    &:hover {
+        color: $color-tres;
+    }
+}
+
+.fuerza {
+    margin: 0 2px 20px;
+    color: $gris;
+    font-size: 0.86rem;
+
+    &::before {
+        content: "";
+        display: block;
+        height: 4px;
+        margin-bottom: 8px;
+        border-radius: 4px;
+        background: linear-gradient(to right, var(--tono, transparent) var(--avance, 0%), $linea 0);
+        transition: 0.3s;
+    }
+
+    &[data-nivel="1"] {
+        --tono: #ff5c7c;
+        --avance: 30%;
+    }
+
+    &[data-nivel="2"] {
+        --tono: #f6a31e;
+        --avance: 65%;
+    }
+
+    &[data-nivel="3"] {
+        --tono: #{$color-tres};
+        --avance: 100%;
+    }
+}
+
+.formulario-error {
+    margin-bottom: 18px;
+    padding: 14px 18px;
+    border-radius: $radio;
+    background: #4a0d19;
+    color: #ffd5dd;
+}
+
+// ---------- Panel de contacto ----------
+.panel {
+    padding: clamp(22px, 3.4vw, 44px);
+    border-radius: $radio * 2;
+    background: rgba(12, 12, 12, 0.82);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px);
+
+    &:focus {
+        outline: 0;
+    }
+
+    .boton {
+        margin-top: 12px;
+    }
+
+    &-nota {
+        margin-top: 18px;
+        color: $gris;
+        font-size: 0.8rem;
+        line-height: 1.6;
+    }
+
+    &-listo {
+        display: grid;
+        justify-items: center;
+        gap: 14px;
+        padding: 80px 0;
+        text-align: center;
+
+        h3 {
+            font-size: 1.6rem;
+        }
+
+        p {
+            max-width: 30em;
+            color: $gris;
+        }
+    }
+}

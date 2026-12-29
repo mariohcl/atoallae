@@ -1,0 +1,11 @@
+{
+  "name": "atoallae-demo",
+  "private": true,
+  "description": "Arma la versión de Atoallae que corre en GitHub Pages",
+  "scripts": { "construir": "node construir.mjs" },
+  "dependencies": {
+    "@php-wasm/universal": "3.1.54",
+    "@php-wasm/web-8-3": "3.1.54",
+    "esbuild": "^0.25.0"
+  }
+}
